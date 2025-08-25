@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_auth_profile_basic">
+    <sys_auth_profile_basic action="INSERT_OR_UPDATE">
+        <name>Admin</name>
+        <password>﷞﷟﷒6c5e2a7f83d3a610d4977aa6feaad3af﷬﷔1﷬﷭GA2HHhQ1HOqDtRLAwVvnrQ==M5Bqx_gQLjSLxw_jBSlnzgy5Wz_BnJNFpANj_Q==﷮﷯</password>
+        <sys_class_name>sys_auth_profile_basic</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-18 14:32:53</sys_created_on>
+        <sys_id>dc1ee27f83d3a610d4977aa6feaad393</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Admin</sys_name>
+        <sys_package display_value="Project Task " source="x_439565_project_t">3028a6f383d3a610d4977aa6feaad3f6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Project Task ">3028a6f383d3a610d4977aa6feaad3f6</sys_scope>
+        <sys_update_name>sys_auth_profile_basic_dc1ee27f83d3a610d4977aa6feaad393</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-18 14:32:53</sys_updated_on>
+        <username>admin</username>
+    </sys_auth_profile_basic>
+</record_update>

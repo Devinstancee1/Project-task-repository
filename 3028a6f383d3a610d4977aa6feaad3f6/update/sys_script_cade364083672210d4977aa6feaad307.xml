@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_439565_project_t_project_task</collection>
+        <condition/>
+        <description/>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>project task (Post Integration)</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/ ) {
+
+    var maxRetry = 3;
+    var attempts = 0;
+    var success = false;
+    var httpStatus = "";
+    var responseBody = "";
+
+    while (attempts < maxRetry && !success) {
+        try {
+            attempts++;
+            var req = new sn_ws.RESTMessageV2('x_439565_project_t.Project Task', 'Post Test');
+            req.setStringParameter('due_date', current.due_date.toString());
+            req.setStringParameter('status', current.status.toString());
+            req.setStringParameter('desc', current.description.toString());
+            req.setStringParameter('task_name', current.task_name.toString());
+            req.setStringParameter('assigned_to', current.assigned_to.toString());
+            req.setStringParameter('remotesys_id', current.sys_id.toString());
+			// req.setHttpTimeout(3);
+
+            var response = req.execute();
+            responseBody = response.getBody();
+            httpStatus = response.getStatusCode();
+
+            if (httpStatus == 201 || httpStatus == 200) {
+                gs.info("Integration successful on attempt " + attempts + " with status code: " + httpStatus);
+                success = true; // stop retrying
+            } else {
+                gs.error("Integration failed with status code: " + httpStatus + " on attempt " + attempts);
+            }
+
+        } catch (ex) {
+            var message = ex.message || ex;
+            gs.error("Error on attempt " + attempts + ": " + message);
+        }
+    }
+
+    // If still failed after retries → log error record
+    if (!success) {
+        gs.error("All " + maxRetry + " attempts failed. Last HTTP Status: " + httpStatus);
+
+        var errRec = new GlideRecord("x_439565_project_t_project_task_integration_error");
+        errRec.initialize();
+        errRec.status_code = "Issue after " + maxRetry + " attempts | HTTP Status: " + httpStatus;
+        errRec.assigned_to = current.assigned_to.toString();
+        errRec.task_name = current.task_name.toString();
+        errRec.description = current.description.toString();
+        errRec.due_date = current.due_date.toString();
+        errRec.status = current.status.toString();
+        errRec.insert();
+    }
+
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-19 11:09:52</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>cade364083672210d4977aa6feaad307</sys_id>
+        <sys_mod_count>40</sys_mod_count>
+        <sys_name>project task (Post Integration)</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Project Task " source="x_439565_project_t">3028a6f383d3a610d4977aa6feaad3f6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Project Task ">3028a6f383d3a610d4977aa6feaad3f6</sys_scope>
+        <sys_update_name>sys_script_cade364083672210d4977aa6feaad307</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-23 06:51:32</sys_updated_on>
+        <template/>
+        <when>async_always</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=cade364083672210d4977aa6feaad307"/>
+</record_update>

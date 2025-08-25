@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_439565_project_t.DueDateValidation</api_name>
+        <caller_access/>
+        <client_callable>true</client_callable>
+        <description/>
+        <mobile_callable>false</mobile_callable>
+        <name>DueDateValidation</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var DueDateValidation = Class.create();
+DueDateValidation.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
+    isOverDue: function() {
+		//2025-08-22 05:20:23
+        var dueDate = this.getParameter("sysparm_dueDate");
+		// var dueDate="2025-08-22 05:20:23";
+
+        var DateObj = new GlideDateTime(dueDate);
+        var now = new GlideDateTime();
+
+        if (DateObj.before(now)) {
+            return true;
+        }
+
+    },
+    type: 'DueDateValidation'
+
+});]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-22 05:12:00</sys_created_on>
+        <sys_id>fec2d98583232210d4977aa6feaad3fa</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>DueDateValidation</sys_name>
+        <sys_package display_value="Project Task " source="x_439565_project_t">3028a6f383d3a610d4977aa6feaad3f6</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Project Task ">3028a6f383d3a610d4977aa6feaad3f6</sys_scope>
+        <sys_update_name>sys_script_include_fec2d98583232210d4977aa6feaad3fa</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-22 05:25:37</sys_updated_on>
+    </sys_script_include>
+</record_update>

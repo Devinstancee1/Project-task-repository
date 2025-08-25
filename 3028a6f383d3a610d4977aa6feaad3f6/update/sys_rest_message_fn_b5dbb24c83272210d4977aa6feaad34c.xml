@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_rest_message_fn">
+    <sys_rest_message_fn action="INSERT_OR_UPDATE">
+        <authentication_type>inherit_from_parent</authentication_type>
+        <basic_auth_password/>
+        <basic_auth_profile/>
+        <basic_auth_user/>
+        <content>{&#13;
+  "u_assigned_to": "${assigned_to}",&#13;
+  "u_task_name": "${task_name}",&#13;
+  "u_description": "${desc}",&#13;
+"u_due_date":"${due_date}",&#13;
+"u_status":"${status}",&#13;
+"u_remote_sys_id":"${remotesys_id}"&#13;
+}</content>
+        <function_name>Post Test</function_name>
+        <http_method>post</http_method>
+        <lock>false</lock>
+        <oauth2_profile/>
+        <protocol_name/>
+        <qualified_name>Project Task [ Post Test ]</qualified_name>
+        <rest_endpoint>https://dev340975.service-now.com/api/now/table/u_project_task</rest_endpoint>
+        <rest_message display_value="Project Task">c67bfe8883272210d4977aa6feaad34b</rest_message>
+        <sys_class_name>sys_rest_message_fn</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2025-08-19 10:10:51</sys_created_on>
+        <sys_id>b5dbb24c83272210d4977aa6feaad34c</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>Post Test</sys_name>
+        <sys_package display_value="Project Task " source="x_439565_project_t">3028a6f383d3a610d4977aa6feaad3f6</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Project Task ">3028a6f383d3a610d4977aa6feaad3f6</sys_scope>
+        <sys_update_name>sys_rest_message_fn_b5dbb24c83272210d4977aa6feaad34c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2025-08-20 06:17:35</sys_updated_on>
+        <use_basic_auth>false</use_basic_auth>
+        <use_mid_server/>
+        <use_mutual_auth>false</use_mutual_auth>
+    </sys_rest_message_fn>
+</record_update>

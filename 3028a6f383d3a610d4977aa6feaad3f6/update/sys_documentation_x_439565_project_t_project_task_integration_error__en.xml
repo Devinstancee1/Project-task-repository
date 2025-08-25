@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_documentation element="" label="Project Task Integration Error" language="en" table="x_439565_project_t_project_task_integration_error">
+        <sys_documentation action="INSERT_OR_UPDATE">
+            <element/>
+            <help/>
+            <hint/>
+            <label>Project Task Integration Error</label>
+            <language>en</language>
+            <name>x_439565_project_t_project_task_integration_error</name>
+            <plural>Project Task Integration Errors</plural>
+            <sys_class_name>sys_documentation</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2025-08-19 10:11:41</sys_created_on>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>Project Task Integration Error</sys_name>
+            <sys_package display_value="Project Task " source="x_439565_project_t">3028a6f383d3a610d4977aa6feaad3f6</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Project Task ">3028a6f383d3a610d4977aa6feaad3f6</sys_scope>
+            <sys_update_name>sys_documentation_x_439565_project_t_project_task_integration_error__en</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2025-08-19 10:11:41</sys_updated_on>
+            <url/>
+            <url_target/>
+        </sys_documentation>
+    </sys_documentation>
+</record_update>
